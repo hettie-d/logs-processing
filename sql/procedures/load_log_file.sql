@@ -5,7 +5,7 @@ call logs_meta.load_log_file(
 	'2024-08-08',
 	'postgresql-chocolate-1895641980012'
 	)
-*/	
+*/
 create or replace procedure logs_meta.load_log_file(
 	in p_customer_name text,
 	in p_instance_name text,
@@ -28,7 +28,7 @@ begin
       log_timestamp,
       log_sample_time,
       log_load_time)
-    values (%l, %l, %s,%l, %l) 
+    values (%L, %L, %s,%L, %L)
     on conflict (logfile_name, instance_name) do update set log_load_time=now(), errors=null$$,
       p_customer_name,
       p_instance_name,
@@ -96,7 +96,7 @@ begin
       appname ,
       backend_type,
       query_id,
-      %l,
+      %L,
       %s
     from logs_ft.%s_%s_%s_log;$$,
       p_customer_name,
@@ -134,9 +134,9 @@ begin
   get diagnostics v_cnt:=row_count;
   v_sql := format (
     $$update %s_logs.processed_logfiles set load_count=%s
-  	  where instance_name=%l and  logfile_name=%l$$,
+  	  where instance_name=%L and  logfile_name=%L$$,
       p_customer_name,
-      v_cnt,	
+      v_cnt,
       p_instance_name,
       p_logfile_name
       );
@@ -156,7 +156,7 @@ exception when others then
       log_load_time,
     	  errors)
     values
-      (%l, %l, %s,%l, %l,%l) on conflict (logfile_name, instance_name) do update set log_load_time=now(), errors=%l$$,
+      (%L, %L, %s,%L, %L,%L) on conflict (logfile_name, instance_name) do update set log_load_time=now(), errors=%L$$,
       p_customer_name,
       p_instance_name,
       p_logfile_name,
@@ -168,8 +168,3 @@ exception when others then
   execute v_sql;
 end;
 $body$;
-
-
-
-
-
