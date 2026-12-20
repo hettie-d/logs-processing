@@ -58,9 +58,9 @@ begin
       server pglogs
         options (filename '%s/%s/%s/csv_files/%s.csv', format 'csv', header 'true', delimiter '#');
     drop table if exists
-      %s_logs.%s_log_t_%s_%s;
+      %s_logs.%s_log_%s_%s;
     create table %s_logs.%s_log_%s_%s
-      partition of %s_logs.%s_log_t_%s for values in (%s);
+      partition of %s_logs.%s_log_%s for values in (%s);
     insert into %s_logs.%s_log (
       log_id,
       log_time ,
